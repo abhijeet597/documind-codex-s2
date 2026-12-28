@@ -15,3 +15,15 @@ def find_order(order_id: str) -> dict | None:
     ).fetchone()
     con.close()
     return dict(row) if row else None
+
+
+def list_orders_by_status(status: str) -> list[dict]:
+    """Return active orders with the requested status."""
+    con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
+    rows = con.execute(
+        "SELECT * FROM orders WHERE status = ? AND archived = 0",
+        (status.strip(),),
+    ).fetchall()
+    con.close()
+    return [dict(row) for row in rows]
