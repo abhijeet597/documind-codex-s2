@@ -9,9 +9,14 @@ NO_ANSWER = "I could not find this in the support documents."
 
 
 def build_prompt(question, chunks):
-    """Put the retrieved passages and the question into one prompt."""
+    """Build a context-only prompt that hides internal source file names."""
     context = "\n\n".join(f"{c['title']}: {c['text']}" for c in chunks)
-    return f"Answer using only this context.\n\n{context}\n\nQuestion: {question}"
+    return (
+        "Answer the user's question using only the support context below. "
+        "Do not mention internal source files, filenames, or document references. "
+        "If the context does not contain the answer, say you could not find it."
+        f"\n\nSupport context:\n{context}\n\nQuestion: {question}"
+    )
 
 
 def ask(question):

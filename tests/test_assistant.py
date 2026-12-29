@@ -1,4 +1,15 @@
-from assistant import NO_ANSWER, ask
+from assistant import NO_ANSWER, ask, build_prompt
+
+
+def test_prompt_uses_policy_content_without_source_filename():
+    prompt = build_prompt(
+        "How do I track my order?",
+        [{"title": "Order tracking", "text": "Use the shipping email link.", "source": "shipping.md"}],
+    )
+
+    assert "Use the shipping email link." in prompt
+    assert "Do not mention internal source files, filenames, or document references." in prompt
+    assert "shipping.md" not in prompt
 
 
 def test_question_outside_the_documents_gets_no_answer(monkeypatch):
